@@ -1,0 +1,150 @@
+:root {
+    --bg: rgba(0, 0, 0, 0.55);
+    --card-bg: rgba(0, 0, 0, 0.42);
+    --accent: #ffd54d;
+    --text-primary: #ffffff;
+    --text-secondary: #eaeaeacc;
+    --border-color: rgba(255, 255, 255, 0.14);
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(13, 13, 63);
+    background-image: url('imgs/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-primary);
+}
+
+.menu-container {
+    text-align: center;
+    background: var(--card-bg);
+    padding: 24px 36px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(5px);
+}
+
+.game-title {
+    margin: 0 0 24px;
+    font-size: 42px;
+    color: var(--accent);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-button {
+    background: linear-gradient(180deg, #fff2 0%, #fff0 60%);
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    min-width: 250px;
+}
+
+.menu-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scale(1.02);
+}
+
+.menu-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255, 213, 77, 0.28);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    width: min(400px, 90%);
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #fff8;
+}
+
+.field input {
+    width: -webkit-fill-available;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0,0,0,0.2);
+    color: #fff;
+    font-size: 16px;
+}
+
+.modal-actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.modal-actions #saveBtn {
+    background: var(--accent);
+    color: #000;
+}
+
+#status {
+    margin-top: 14px;
+    color: #fff8cc;
+    font-size: 14px;
+    min-height: 1.2em;
+}
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
