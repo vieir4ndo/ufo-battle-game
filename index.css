@@ -141,7 +141,7 @@ body {
     min-height: 1.2em;
 }
 
-.settings-form {
+.ufo-form {
     display: flex;
     flex-direction: column;
     gap: 16px;
