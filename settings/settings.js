@@ -1,19 +1,13 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Main menu path
+window.onload = function(){
     const menuUrl = '../index.html';
 
-    // Page elements
     const saveBtn = document.getElementById('saveBtn');
     const backBtn = document.getElementById('backBtn');
     const status = document.getElementById('status');
 
-    // Form fields
     const ufoCountEl = document.getElementById('ufoCount');
     const gameTimeEl = document.getElementById('gameTime');
 
-    /**
-     * Loads saved settings from localStorage into the form.
-     */
     function loadSettings() {
         try {
             const rawSettings = localStorage.getItem('ufo_settings');
@@ -28,10 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    /**
-     * Saves the current form settings to localStorage.
-     */
     function saveSettings() {
+
         const settings = {
             ufoCount: Number(ufoCountEl.value) || 1,
             gameTime: Number(gameTimeEl.value) || 60,
@@ -39,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             localStorage.setItem('ufo_settings', JSON.stringify(settings));
             status.innerText = 'Configuraciones guardadas.';
+            loadSettings();
             setTimeout(() => { status.innerText = ''; }, 1500);
         } catch (e) {
             console.warn('Error saving settings', e);
@@ -46,12 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Event Listeners ---
     saveBtn.addEventListener('click', saveSettings);
     backBtn.addEventListener('click', () => {
         window.location.href = menuUrl;
     });
 
-    // Initialize
     loadSettings();
-});
+};
