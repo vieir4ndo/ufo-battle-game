@@ -1,15 +1,11 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const apiUrl = 'http://fenw.etsisi.upm.es:10000/records';
+window.onload = function(){
+    const apiUrl = 'http://localhost:3000/records';
     const menuUrl = '../index.html';
 
-    // Page elements
     const backBtn = document.getElementById('backBtn');
-    const recordsList = document.getElementById('recordsList');
+    const recordsList = document.getElementById('records-table-container');
     const status = document.getElementById('status');
 
-    /**
-     * Fetches and displays the top 10 records.
-     */
     async function fetchRecords() {
         status.innerText = 'Cargando récords...';
         try {
@@ -28,12 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    /**
-     * Displays the fetched records in the list.
-     * @param {Array} records - An array of record objects.
-     */
     function displayRecords(records) {
-        recordsList.innerHTML = ''; // Clear previous records
+        recordsList.innerHTML = '';
 
         if (records.length === 0) {
             recordsList.innerHTML = '<p>No hay récords disponibles.</p>';
@@ -42,20 +34,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         records.forEach(record => {
             const recordDate = new Date(record.recordDate).toLocaleString();
-            const listItem = document.createElement('li');
-            listItem.innerHTML = `
-                <strong>${record.username}</strong> - Puntuación: ${record.punctuation}, 
-                UFOs: ${record.ufos}, Tiempo: ${record.disposedTime}s, Fecha: ${recordDate}
-            `;
+            const listItem = document.createElement('tr');
+            listItem.innerHTML = `<td>${record.username}</td><td>${record.punctuation}</td><td>${record.ufos}</td><td>${record.disposedTime}s</td><td>${recordDate}</td>`;
             recordsList.appendChild(listItem);
         });
     }
 
-    // --- Event Listeners ---
     backBtn.addEventListener('click', () => {
         window.location.href = menuUrl;
     });
 
-    // Initial fetch when the page loads
     fetchRecords();
-});
+};
