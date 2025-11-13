@@ -31,3 +31,35 @@
       margin: 0px;
       overflow: hidden;
     }
+
+    .play-button {
+      position: absolute;
+    right: 100px;
+    bottom: 100px;
+    }
+
+    .pause-button {
+      
+    position: absolute;
+    right: 35px;
+    bottom: 100px;
+    }
+
+    .back-button {
+      position: absolute;
+    right: 150px;
+    bottom: 100px;
+    }
+
+    #timer {
+      position: absolute;
+      width: 50px;
+      padding: 10px;
+      background-color: red;
+      left: 35px;
+      top: 35px;
+      z-index: 1;
+      text-align: center;
+      color: white;
+      font-size: 20pt;
+    }

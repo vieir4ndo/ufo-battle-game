@@ -1,11 +1,15 @@
  var pid, score = 0,
-      themissile, theufo, ufo_hstep = 5,
-      alreadyLaunched = false,
-      difficulty, lives, pasoUfo, settings;
+      themissile, theufo, ufo_hstep = 5, thetimer,
+      alreadyLaunched = false, settings;
 
     function UFOlaunch() {
       //Supress comment signs in next line
       setInterval(MoveUFO, 25);
+    }
+
+    function UpdateTimer() {
+      let time = Number(thetimer.innerHTML.replace("s", ""));
+      thetimer.innerHTML = (time-1) + "s";
     }
 
     function MoveUFO() {
@@ -14,7 +18,7 @@
       var hpos_ufo = parseInt(theufo.style.left),
         width_ufo = parseInt(theufo.style.width);
 
-      step = (direction == 1) ? pasoUfo : -pasoUfo;
+      step = (direction == 1) ? 5 : -5;
 
       if (hpos_ufo > Rlimit - width_ufo) {
         direction = -1;
@@ -89,8 +93,10 @@
         clearInterval(pid);
         themissile.style.bottom = '10px';
         alreadyLaunched = false;
-        lives -= 1;
-        if (lives <= 0) {
+        score -= 10;
+        document.getElementById('points').innerHTML = score;
+        // if the score is less than 0 or the time is finished? check if it goes here or not
+        if (Number(document.getElementById('points').innerHTML) - 10 < 0 ) {
           alert('Game Over! Your score: ' + score);
           //reset game
           score = 0;
@@ -147,14 +153,16 @@
 
       localStorage.getItem('ufo_settings');
       settings = JSON.parse(localStorage.getItem('ufo_settings')) || {};
-      difficulty = settings.difficulty || 'normal';
-      pasoUfo = (difficulty === 'easy') ? 3 : (difficulty === 'hard') ? 8 : 5;
-      lives = settings.lives || 3;
+      ;
+      settings.ufoCount;
 
       direction = 1; // 1:right, -1:left
       themissile = document.getElementById('missile');
       theufo = document.getElementById('ufo');
+      thetimer = this.document.getElementById("timer");
+      thetimer.innerHTML = Number(settings.gameTime) + "s";
       // prepare keyboardController to be executed when a key is hited on the document
       document.addEventListener('keydown', keyboardController, false);
+      setInterval(UpdateTimer, 1000)
       UFOlaunch();
     }
