@@ -1,28 +1,22 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const apiUrl = 'http://wd.etsisi.upm.es:10000/users';
+window.onload = function(){
+    const apiUrl = 'http://localhost:3000/users';
     const menuUrl = '../index.html';
 
-    // Page elements
     const registerBtn = document.getElementById('registerBtn');
     const backBtn = document.getElementById('backBtn');
     const status = document.getElementById('status');
 
-    // Form fields
     const usernameEl = document.getElementById('username');
     const emailEl = document.getElementById('email');
     const passwordEl = document.getElementById('password');
     const passwordRepeatEl = document.getElementById('passwordRepeat');
 
-    /**
-     * Handles the user registration process.
-     */
     async function registerUser() {
         const username = usernameEl.value;
         const email = emailEl.value;
         const password = passwordEl.value;
         const passwordRepeat = passwordRepeatEl.value;
 
-        // --- Basic Validations ---
         if (!username || !email || !password) {
             status.innerText = 'Por favor, rellene todos los campos.';
             return;
@@ -38,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // --- API Request ---
         status.innerText = 'Registrando...';
         registerBtn.disabled = true;
 
@@ -76,9 +69,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Event Listeners ---
     registerBtn.addEventListener('click', registerUser);
     backBtn.addEventListener('click', () => {
         window.location.href = menuUrl;
     });
-});
+};
