@@ -27,7 +27,7 @@ window.onload = function(){
             });
 
             if (response.status === 200) {
-                const token = response.headers.get('Location');
+                const token = response.headers.get('Authorization');
                 if (token) {
                     // Store the token in session storage
                     sessionStorage.setItem('authToken', token);
