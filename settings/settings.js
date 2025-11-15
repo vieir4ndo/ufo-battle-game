@@ -1,5 +1,5 @@
 window.onload = function(){
-    const menuUrl = '../index.html';
+    const menuUrl = AppConfig.MENU_URL;
 
     const saveBtn = document.getElementById('saveBtn');
     const backBtn = document.getElementById('backBtn');

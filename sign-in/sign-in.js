@@ -1,6 +1,6 @@
 window.onload = function(){
-    const apiUrl = 'http://localhost:3000/users/login';
-    const menuUrl = '../index.html';
+    const apiUrl = `${AppConfig.API_BASE_URL}/users/login`;
+    const menuUrl = AppConfig.MENU_URL;
 
     const loginBtn = document.getElementById('loginBtn');
     const backBtn = document.getElementById('backBtn');
@@ -22,10 +22,10 @@ window.onload = function(){
         loginBtn.disabled = true;
 
         try {
-            const response = await fetch(`${apiUrl}?username=${username}&password=${password}`, {
+           const response = await fetch(`${apiUrl}?username=${username}&password=${password}`, {
                 method: 'GET',
             });
-
+            
             if (response.status === 200) {
                 const token = response.headers.get('Authorization');
                 if (token) {

@@ -1,6 +1,6 @@
 window.onload = function(){
-    const apiUrl = 'http://wd.etsisi.upm.es:10000/records';
-    const menuUrl = '../index.html';
+    const apiUrl = `${AppConfig.API_BASE_URL}/records`;
+    const menuUrl = AppConfig.MENU_URL;
 
     const backBtn = document.getElementById('backBtn');
     const recordsList = document.getElementById('records-table-container');

@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const recordsBtn = document.getElementById('recordsBtn');
     const loginBtn = document.getElementById('loginBtn');
     const registerBtn = document.getElementById('registerBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
     
     /**
      * Saves settings and starts the game.
@@ -34,5 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     registerBtn.addEventListener('click', () => {
         window.location.href = signUpUrl;
+    });
+
+    logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('authToken');
+        window.location.reload();
     });
 });

@@ -1,6 +1,6 @@
 window.onload = function(){
-    const apiUrl = 'http://localhost:3000/users';
-    const menuUrl = '../index.html';
+    const apiUrl = `${AppConfig.API_BASE_URL}/users`;
+    const menuUrl = AppConfig.MENU_URL;
 
     const registerBtn = document.getElementById('registerBtn');
     const backBtn = document.getElementById('backBtn');

@@ -1,8 +1,8 @@
  var pid, score = 0,
       themissile, theufo, ufo_hstep = 5, thetimer, pausedText, playBtn, pauseBtn, backBtn,
       alreadyLaunched = false, settings, gamePaused = false, ufoIntervalId, timerIntervalId;
-       const menuUrl = '../index.html';
-       const apiUrl = "http://localhost:3000/records";
+       const menuUrl = AppConfig.MENU_URL;
+       const gameOverUrl = '../game-over/index.html';
 
     function UFOlaunch() {
       ufoIntervalId = setInterval(MoveUFO, 25);
@@ -32,60 +32,18 @@
       let newTime = time-1;
       thetimer.innerHTML = (newTime) + "s";
 
-       if (newTime < 0) {
-          alert('Game Over! Your score: ' + score);
-          storeResults();
-          //reset game
-          score = 0;
-          thetimer.innerHTML = settings.gameTime + "s"
-          document.getElementById('points').innerHTML = score;
-          lives = settings.lives || 3;
-          theufo.style.left = '-60px';
+       if (newTime <= 0) {
+          gameOver();
         }
     }
 
-    async function storeResults() {
-      const formData = new FormData();
-        formData.append('punctuation', score);
-        formData.append('ufos', settings.ufoCount);
-        formData.append('disposedTime', settings.gameTime);
-
-        let token = sessionStorage.getItem('authToken');
-
-        if (!token) {
-          
-        }
-
-        try {
-            const response = await fetch(apiUrl, {
-                method: 'POST',
-                body: formData,
-                headers: {
- 'Authorization': token
-                }
-            });
-
-            if (response.status === 201) {
-                //tatus.innerText = 'Recórd creado con éxito! Redirigiendo al menu...';
-                setTimeout(() => {
-                    window.location.href = menuUrl;
-                }, 2000);
-            } else if (response.status === 400) {
-                //status.innerText = 'Error: Faltan datos en la solicitud.';
-            } else if (response.status === 409) {
-                //status.innerText = 'Error: El nombre de usuario ya existe.';
-            } else if (response.status === 500) {
-                //status.innerText = 'Error del servidor. Inténtelo de nuevo más tarde.';
-            } else {
-                //status.innerText = `Error inesperado: ${response.status}`;
-            }
-
-        } catch (error) {
-            console.error('Registration failed:', error);
-            //status.innerText = 'Error de conexión. No se pudo completar el registro.';
-        } finally {
-            //registerBtn.disabled = false;
-        }
+    function gameOver() {
+        clearInterval(ufoIntervalId);
+        clearInterval(timerIntervalId);
+        gamePaused = true;
+        const result = { score: score, ufoCount: settings.ufoCount, gameTime: settings.gameTime };
+        localStorage.setItem('lastGameResult', JSON.stringify(result));
+        window.location.href = gameOverUrl;
     }
 
     function MoveUFO() {
@@ -233,7 +191,7 @@
       pauseBtn = document.getElementById('pause-button');
       pausedText = document.getElementById('paused-text');
       
-      thetimer.innerHTML = Number(settings.gameTime) + "s";
+      thetimer.innerHTML = (settings.gameTime != undefined) ? Number(settings.gameTime) + "s" : "60s";
       // prepare keyboardController to be executed when a key is hited on the document
       document.addEventListener('keydown', keyboardController, false);
       timerIntervalId = setInterval(UpdateTimer, 1000)
