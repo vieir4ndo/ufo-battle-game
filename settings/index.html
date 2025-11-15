@@ -14,11 +14,21 @@
         <div class="ufo-form">
             <div class="field">
                 <label for="ufoCount">Numero de ufos</label>
-                <input id="ufoCount" type="number" min="1" max="10" />
+                <select id="ufoCount">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
             </div>
             <div class="field">
                 <label for="gameTime">Tiempo (segundos)</label>
-                <input id="gameTime" type="number" min="30" max="300" step="10" />
+                <select id="gameTime">
+                    <option value="60">60</option>
+                    <option value="120">120</option>
+                    <option value="180">180</option>
+                </select>
             </div>
             <button id="saveBtn" class="menu-button">Guardar</button>
             <button id="backBtn" class="menu-button">Volver</button>

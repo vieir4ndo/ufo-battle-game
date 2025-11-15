@@ -120,7 +120,7 @@ function launch() {
     }, 500);
 
     clearInterval(pid);
-    score += 10;
+    score += 100;
     document.getElementById('points').innerHTML = score;
     themissile.style.bottom = '10px';
     alreadyLaunched = false;
@@ -139,7 +139,7 @@ function launch() {
     clearInterval(pid);
     themissile.style.bottom = '10px';
     alreadyLaunched = false;
-    score -= 10;
+    score -= 25;
     score = (score > 0) ? score : 0;
     document.getElementById('points').innerHTML = score;
     return;

@@ -8,6 +8,24 @@ window.onload = function () {
     const backBtn = document.getElementById('backBtn');
     const titleEl = document.getElementById('title');
 
+    function calculateFinalScore(gameResult) {
+        let points;
+        switch (gameResult.gameTime) {
+            case 60:
+                points = (gameResult.score / 1) - gameResult.ufoCount * 5;
+                break;
+            case 120:
+                points = (gameResult.score / 2) - gameResult.ufoCount * 5;
+                break;
+            case 180:
+                points = (gameResult.score / 3) - gameResult.ufoCount * 5;
+                break;
+            default:
+                points = gameResult.score;
+        }
+        return Math.round(Math.max(0, points));
+    }
+    
     async function storeResults() {
         const gameResult = JSON.parse(localStorage.getItem('lastGameResult'));
         if (!gameResult) {
@@ -19,17 +37,20 @@ window.onload = function () {
 
         const token = sessionStorage.getItem('authToken');
 
+        const finalScore = calculateFinalScore(gameResult);
+
         if (!token) {
-            status.innerHTML = `Su punctuation fue de ${gameResult.score} puntos.<br />Inicie sesión para guardar sus punctos!`;
+            status.innerHTML = `Su puntuación fue de ${finalScore} puntos.<br />Inicie sesión para guardar sus puntos!`;
             return;
         }
 
-        status.innerText = 'Guardando su punctuación...';
+        status.innerText = 'Guardando su puntuación...';
 
         try {
 
             const body = new URLSearchParams();
-            body.append('punctuation', gameResult.score);
+
+            body.append('punctuation', finalScore);
             body.append('ufos', gameResult.ufoCount || AppConfig.DEFAULT_UFOS);
             body.append('disposedTime', gameResult.gameTime || AppConfig.DEFAULT_GAME_TIME);
 
@@ -43,11 +64,11 @@ window.onload = function () {
             });
 
             if (response.status === 201) {
-                status.innerHTML = `Su punctuation fue de ${gameResult.score} puntos.<br />Punctuación guardado con éxito!`;
+                status.innerHTML = `Su puntuación final fue de ${finalScore} puntos.<br />¡Puntuación guardada con éxito!`;
                 localStorage.removeItem('lastGameResult');
             } else {
                 const errorData = await response.text();
-                status.innerText = `Error al guardar punctuación: ${response.status} - ${errorData}`;
+                status.innerText = `Error al guardar puntuación: ${response.status} - ${errorData}`;
             }
 
         } catch (error) {
