@@ -180,7 +180,7 @@
     window.onload = function () {
 
       settings = JSON.parse(localStorage.getItem('ufo_settings')) || {};
-      const ufoCount = settings.ufoCount || 5;
+      const ufoCount = settings.ufoCount || AppConfig.DEFAULT_UFOS;
 
       const gameContainer = document.body;
       for (let i = 0; i < ufoCount; i++) {
@@ -206,7 +206,7 @@
       pauseBtn = document.getElementById('pause-button');
       pausedText = document.getElementById('paused-text');
       
-      thetimer.innerHTML = (settings.gameTime != undefined) ? Number(settings.gameTime) + "s" : "60s";
+      thetimer.innerHTML = (settings.gameTime != undefined) ? Number(settings.gameTime) + "s" : "" + AppConfig.DEFAULT_GAME_TIME + "s";
       // prepare keyboardController to be executed when a key is hited on the document
       document.addEventListener('keydown', keyboardController, false);
       timerIntervalId = setInterval(UpdateTimer, 1000)

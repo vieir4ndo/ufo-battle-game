@@ -14,8 +14,9 @@ window.onload = function(){
             if (!rawSettings) return;
 
             const settings = JSON.parse(rawSettings);
-            if (settings.ufoCount) ufoCountEl.value = settings.ufoCount;
-            if (settings.gameTime) gameTimeEl.value = settings.gameTime;
+
+            ufoCountEl.value = (settings.ufoCount) ? settings.ufoCount : AppConfig.DEFAULT_UFOS;
+            gameTimeEl.value = (settings.gameTime) ? settings.gameTime : AppConfig.DEFAULT_GAME_TIME;
 
         } catch (e) {
             console.warn('Error loading settings', e);
@@ -25,8 +26,8 @@ window.onload = function(){
     function saveSettings() {
 
         const settings = {
-            ufoCount: Number(ufoCountEl.value) || 5,
-            gameTime: Number(gameTimeEl.value) || 60,
+            ufoCount: Number(ufoCountEl.value) || AppConfig.DEFAULT_UFOS,
+            gameTime: Number(gameTimeEl.value) || AppConfig.DEFAULT_GAME_TIME
         };
         try {
             localStorage.setItem('ufo_settings', JSON.stringify(settings));
