@@ -182,6 +182,16 @@
       }
     }
 
+    function checkLoginStatus() {
+      const token = sessionStorage.getItem('authToken');
+      const loginStatusEl = document.getElementById('login-status');
+      if (token) {
+        loginStatusEl.textContent = 'Logged In';
+      } else {
+        loginStatusEl.textContent = 'Anonymous User';
+      }
+    }
+
     window.onload = function () {
 
       settings = JSON.parse(localStorage.getItem('ufo_settings')) || {};
@@ -222,6 +232,7 @@
       playBtn.addEventListener('click', resumeGame);
       pauseBtn.addEventListener('click', pauseGame);
       
+      checkLoginStatus();
       setInterval(handlePlayerActions, 15);
       UFOlaunch();
     }

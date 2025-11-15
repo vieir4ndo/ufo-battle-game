@@ -111,3 +111,13 @@ body {
   display: none;
   z-index: 1;
 }
+
+.glass-background.login-status {
+position: absolute;
+ top: 35px;
+  right: 30px;
+   padding: 10px;
+    color: white;
+     font-size: 12pt;
+     z-index: 1;
+}
