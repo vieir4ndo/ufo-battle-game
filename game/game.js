@@ -1,11 +1,11 @@
  var pid, score = 0,
-      themissile, theufo, ufo_hstep = 5, thetimer, pausedText, playBtn, pauseBtn, backBtn,
+      themissile, ufos = [], ufo_hstep = 5, thetimer, pausedText, playBtn, pauseBtn, backBtn,
       alreadyLaunched = false, settings, gamePaused = false, ufoIntervalId, timerIntervalId;
        const menuUrl = AppConfig.MENU_URL;
        const gameOverUrl = '../game-over/index.html';
 
     function UFOlaunch() {
-      ufoIntervalId = setInterval(MoveUFO, 25);
+      ufoIntervalId = setInterval(moveUFOs, 25);
     }
     function pauseGame() {
       if (gamePaused) return;
@@ -13,13 +13,13 @@
       clearInterval(timerIntervalId);
       gamePaused = true;
       pausedText.style.display = 'block';
-      pauseBtn.setAttribute("class", "disabled")
+      pauseBtn.setAttribute("class", "disabled");
       playBtn.setAttribute("class", "");
     }
 
     function resumeGame() {
       if (!gamePaused) return;
-      ufoIntervalId = setInterval(MoveUFO, 25);
+      ufoIntervalId = setInterval(moveUFOs, 25);
       timerIntervalId = setInterval(UpdateTimer, 1000);
       gamePaused = false;
       pausedText.style.display = 'none';
@@ -37,78 +37,73 @@
         }
     }
 
-    function gameOver() {
+    function gameOver(victory = false) {
         clearInterval(ufoIntervalId);
         clearInterval(timerIntervalId);
         gamePaused = true;
-        const result = { score: score, ufoCount: settings.ufoCount, gameTime: settings.gameTime };
+        const result = { score: score, ufoCount: settings.ufoCount, gameTime: settings.gameTime, victory: victory };
         localStorage.setItem('lastGameResult', JSON.stringify(result));
         window.location.href = gameOverUrl;
     }
 
-    function MoveUFO() {
+    function moveUFOs() {
       var Rlimit = window.innerWidth;
-      //Program here UFO movement
-      var hpos_ufo = parseInt(theufo.style.left),
-        width_ufo = parseInt(theufo.style.width);
+      ufos.forEach(ufo => {
+        var hpos_ufo = parseInt(ufo.element.style.left);
+        var width_ufo = parseInt(ufo.element.style.width);
+        let step = (ufo.direction == 1) ? ufo_hstep : -ufo_hstep;
 
-      step = (direction == 1) ? 5 : -5;
-
-      if (hpos_ufo > Rlimit - width_ufo) {
-        direction = -1;
-      }
-      if (hpos_ufo <= 0) {
-        direction = 1;
-      }
-
-      theufo.style.left = (hpos_ufo + step) + 'px';
+        if (hpos_ufo + width_ufo >= Rlimit) {
+          ufo.direction = -1;
+          step = -ufo_hstep;
+        }
+        if (hpos_ufo <= 0) {
+          ufo.direction = 1;
+          step = ufo_hstep;
+        }
+        ufo.element.style.left = (hpos_ufo + step) + 'px';
+      });
     }
 
     function pullTrigger() {
       if (alreadyLaunched)
         return; // missile already launched
-      pid = setInterval(launch, 10);
+      pid = setInterval(launch, 15);
       alreadyLaunched = true;
     }
 
     function checkforaHit() {
-      var hpos_ufo = parseInt(theufo.style.left),
-        vpos_ufo = parseInt(theufo.style.bottom),
-        width_ufo = parseInt(theufo.style.width),
-        vpos_m = parseInt(themissile.style.bottom),
+      var vpos_m = parseInt(themissile.style.bottom),
         hpos_m = parseInt(themissile.style.left),
         width_m = parseInt(themissile.style.width),
-        height_m = parseInt(themissile.style.height),
-        hit = false;
-      // detect here if missile hits ufo
+        height_m = parseInt(themissile.style.height);
 
-      if ((hpos_m + width_m >= hpos_ufo) &&
-        (hpos_m <= hpos_ufo + width_ufo) &&
-        (vpos_m + height_m >= vpos_ufo)) {
-        hit = true;
+      for (const ufo of ufos) {
+        if (ufo.hit) continue;
+        var hpos_ufo = parseInt(ufo.element.style.left);
+        var vpos_ufo = parseInt(ufo.element.style.bottom);
+        var width_ufo = parseInt(ufo.element.style.width);
+
+        if ((hpos_m + width_m >= hpos_ufo) &&
+          (hpos_m <= hpos_ufo + width_ufo) &&
+          (vpos_m + height_m >= vpos_ufo)) {
+          return ufo;
+        }
       }
-
-      return hit;
+      return null;
     }
 
     function launch() {
       if (gamePaused) return;
       var uLimit = window.innerHeight,
         vpos_m,
-        vstep = 5;
-      if (checkforaHit()) {
-        //stop the missile
-        //update punctuation in the panel
-        //Show the image for the hit
-        theufo.src = '../imgs/explosion.gif';
+        vstep = 10;
+      let hitUfo = checkforaHit();
+      if (hitUfo) {
+        hitUfo.element.src = '../imgs/explosion.gif';
+        hitUfo.hit = true;
         setTimeout(function () {
-          theufo.src = '../imgs/ufo.png';
-          theufo.style.left = '-60px';
-          let new_height = Math.floor(Math.random() * 200) + 400;
-          if (new_height > window.innerHeight - 60) {
-            new_height = window.innerHeight - 60;
-          }
-          theufo.style.bottom = new_height + 'px';
+          hitUfo.element.style.display = 'none';
         }, 500);
 
         clearInterval(pid);
@@ -116,6 +111,12 @@
         document.getElementById('points').innerHTML = score;
         themissile.style.bottom = '10px';
         alreadyLaunched = false;
+
+        const allUfosDestroyed = ufos.every(u => u.hit);
+        if (allUfosDestroyed) {
+            gameOver(true);
+        }
+
         return;
       }
       //if vpos_m is higher than upperlimit
@@ -178,13 +179,27 @@
 
     window.onload = function () {
 
-      localStorage.getItem('ufo_settings');
       settings = JSON.parse(localStorage.getItem('ufo_settings')) || {};
-      settings.ufoCount;
+      const ufoCount = settings.ufoCount || 5;
 
-      direction = 1; // 1:right, -1:left
+      const gameContainer = document.body;
+      for (let i = 0; i < ufoCount; i++) {
+          const ufoElement = document.createElement('img');
+          ufoElement.src = '../imgs/ufo.png';
+          ufoElement.className = 'ufo';
+          ufoElement.style.position = 'absolute';
+          ufoElement.style.width = '60px';
+          ufoElement.style.left = Math.random() * (window.innerWidth - 60) + 'px';
+          ufoElement.style.bottom = 100 + Math.random() * (window.innerHeight - 100 - 60) + 'px';
+          gameContainer.appendChild(ufoElement);
+          ufos.push({
+              element: ufoElement,
+              direction: Math.random() < 0.5 ? 1 : -1,
+              hit: false
+          });
+      }
+
       themissile = document.getElementById('missile');
-      theufo = document.getElementById('ufo');
       thetimer = this.document.getElementById("timer");
       backBtn = document.getElementById('backBtn');
       playBtn = document.getElementById('play-button');

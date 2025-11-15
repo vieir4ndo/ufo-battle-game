@@ -25,7 +25,7 @@ window.onload = function(){
     function saveSettings() {
 
         const settings = {
-            ufoCount: Number(ufoCountEl.value) || 1,
+            ufoCount: Number(ufoCountEl.value) || 5,
             gameTime: Number(gameTimeEl.value) || 60,
         };
         try {

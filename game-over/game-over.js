@@ -6,6 +6,7 @@ window.onload = function() {
     const status = document.getElementById('status');
     const restartBtn = document.getElementById('restartBtn');
     const backBtn = document.getElementById('backBtn');
+    const titleEl = document.getElementById('title');
 
     async function storeResults() {
         const gameResult = JSON.parse(localStorage.getItem('lastGameResult'));
@@ -13,6 +14,8 @@ window.onload = function() {
             status.innerText = 'No hay resultados de juego para guardar.';
             return;
         }
+
+        titleEl.innerText = gameResult.victory ? '¡Victoria!' : 'Game Over';
 
         const token = sessionStorage.getItem('authToken');
 
@@ -38,7 +41,7 @@ window.onload = function() {
             });
 
             if (response.status === 201) {
-                status.innerText = `Punctuación guardado con éxito!`;
+                status.innerHTML = `Su punctuation fue de ${gameResult.score} puntos.<br />Punctuación guardado con éxito!`;
                 localStorage.removeItem('lastGameResult');
             } else {
                 const errorData = await response.text();
