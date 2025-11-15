@@ -11,7 +11,11 @@ window.onload = function () {
     function loadSettings() {
         try {
             const rawSettings = localStorage.getItem('ufo_settings');
-            if (!rawSettings) return;
+            if (!rawSettings) {
+                ufoCountEl.value = AppConfig.DEFAULT_UFOS;
+                gameTimeEl.value = AppConfig.DEFAULT_GAME_TIME;
+                return;
+            };
 
             const settings = JSON.parse(rawSettings);
 

@@ -27,17 +27,19 @@ window.onload = function () {
         status.innerText = 'Guardando su punctuación...';
 
         try {
+
+            const body = new URLSearchParams();
+            body.append('punctuation', gameResult.score);
+            body.append('ufos', gameResult.ufoCount || AppConfig.DEFAULT_UFOS);
+            body.append('disposedTime', gameResult.gameTime || AppConfig.DEFAULT_GAME_TIME);
+
             const response = await fetch(apiUrl, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': token
+                    'Authorization': token,
+                    'Content-Type': 'application/x-www-form-urlencoded'
                 },
-                body: JSON.stringify({
-                    punctuation: gameResult.score,
-                    ufos: gameResult.ufoCount,
-                    disposedTime: gameResult.gameTime
-                })
+                body: body,
             });
 
             if (response.status === 201) {
@@ -52,6 +54,7 @@ window.onload = function () {
             status.innerText = 'Error de conexión. No se pudo guardar la puntuación.';
         } finally {
             sessionStorage.removeItem('lastGameResult');
+            localStorage.removeItem('lastGameResult');
         }
     }
 

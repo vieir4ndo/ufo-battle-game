@@ -35,15 +35,18 @@ window.onload = function () {
         status.innerText = 'Registrando...';
         registerBtn.disabled = true;
 
-        const formData = new FormData();
-        formData.append('username', username);
-        formData.append('email', email);
-        formData.append('password', password);
+        const body = new URLSearchParams();
+        body.append('username', username);
+        body.append('email', email);
+        body.append('password', password);
 
         try {
             const response = await fetch(apiUrl, {
                 method: 'POST',
-                body: formData,
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: body,
             });
 
             if (response.status === 201) {
