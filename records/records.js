@@ -1,5 +1,5 @@
 window.onload = function(){
-    const apiUrl = 'http://localhost:3000/records';
+    const apiUrl = 'http://wd.etsisi.upm.es:10000/records';
     const menuUrl = '../index.html';
 
     const backBtn = document.getElementById('backBtn');

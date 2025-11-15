@@ -17,7 +17,6 @@
       right: 30px;
       width: 150px;
       height: 50px;
-      background-color: blue;
       color: white;
       text-align: center;
       font-size: 18pt;
@@ -32,30 +31,45 @@
       overflow: hidden;
     }
 
-    .play-button {
+    #play-button {
       position: absolute;
-    right: 100px;
-    bottom: 100px;
+      right: 92.5px;
+      bottom: 100px;
+      filter: invert(1) brightness(1.4) drop-shadow(0 2px 6px #fff4);
+      opacity: 0.9;
+      z-index: 1;
     }
 
-    .pause-button {
-      
-    position: absolute;
-    right: 35px;
-    bottom: 100px;
+    #pause-button {
+      position: absolute;
+      right: 40px;
+      bottom: 100px;
+      filter: invert(1) brightness(1.4) drop-shadow(0 2px 6px #fff4);
+      opacity: 0.9;
+      z-index: 1;
     }
 
-    .back-button {
+    #backBtn {
       position: absolute;
-    right: 150px;
-    bottom: 100px;
+      right: 145px;
+      bottom: 100px;
+      filter: invert(1) brightness(1.4) drop-shadow(0 2px 6px #fff4);
+      opacity: 0.9;
+      z-index: 1;
     }
+
+    .disabled {
+      pointer-events: none;   /* impede cliques */
+      opacity: 0.3 !important;           /* visual de desativado */
+      cursor: not-allowed;    /* mostra que está desativado */
+    }
+
 
     #timer {
       position: absolute;
       width: 50px;
       padding: 10px;
-      background-color: red;
+      border-radius: 10px;
       left: 35px;
       top: 35px;
       z-index: 1;
@@ -63,3 +77,20 @@
       color: white;
       font-size: 20pt;
     }
+
+    .glass-background {
+      background: linear-gradient(180deg, #fff2 0%, #fff0 60%);
+      border: 2px solid  rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      transition: background-color 0.2s, transform 0.2s;
+      backdrop-filter: blur(5px);
+    }
+
+#paused-text {
+  width: 500px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+}

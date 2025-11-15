@@ -1,15 +1,85 @@
  var pid, score = 0,
-      themissile, theufo, ufo_hstep = 5, thetimer,
-      alreadyLaunched = false, settings;
+      themissile, theufo, ufo_hstep = 5, thetimer, pausedText, playBtn, pauseBtn, backBtn,
+      alreadyLaunched = false, settings, gamePaused = false, ufoIntervalId, timerIntervalId;
+       const menuUrl = '../index.html';
+       const apiUrl = "http://localhost:3000/records";
 
     function UFOlaunch() {
-      //Supress comment signs in next line
-      setInterval(MoveUFO, 25);
+      ufoIntervalId = setInterval(MoveUFO, 25);
+    }
+    function pauseGame() {
+      if (gamePaused) return;
+      clearInterval(ufoIntervalId);
+      clearInterval(timerIntervalId);
+      gamePaused = true;
+      pausedText.style.display = 'block';
+      pauseBtn.setAttribute("class", "disabled")
+      playBtn.setAttribute("class", "");
+    }
+
+    function resumeGame() {
+      if (!gamePaused) return;
+      ufoIntervalId = setInterval(MoveUFO, 25);
+      timerIntervalId = setInterval(UpdateTimer, 1000);
+      gamePaused = false;
+      pausedText.style.display = 'none';
+      playBtn.setAttribute("class", "disabled")
+      pauseBtn.setAttribute("class", "");
     }
 
     function UpdateTimer() {
       let time = Number(thetimer.innerHTML.replace("s", ""));
-      thetimer.innerHTML = (time-1) + "s";
+      let newTime = time-1;
+      thetimer.innerHTML = (newTime) + "s";
+
+       if (newTime < 0) {
+          alert('Game Over! Your score: ' + score);
+          storeResults();
+          //reset game
+          score = 0;
+          thetimer.innerHTML = settings.gameTime + "s"
+          document.getElementById('points').innerHTML = score;
+          lives = settings.lives || 3;
+          theufo.style.left = '-60px';
+        }
+    }
+
+    async function storeResults() {
+      const formData = new FormData();
+        formData.append('punctuation', score);
+        formData.append('ufos', settings.ufoCount);
+        formData.append('disposedTime', settings.gameTime);
+
+        let token = sessionStorage.getItem('authToken');
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                body: formData,
+                headers: "Authorization " + token
+            });
+
+            if (response.status === 201) {
+                //tatus.innerText = 'Recórd creado con éxito! Redirigiendo al menu...';
+                setTimeout(() => {
+                    window.location.href = menuUrl;
+                }, 2000);
+            } else if (response.status === 400) {
+                //status.innerText = 'Error: Faltan datos en la solicitud.';
+            } else if (response.status === 409) {
+                //status.innerText = 'Error: El nombre de usuario ya existe.';
+            } else if (response.status === 500) {
+                //status.innerText = 'Error del servidor. Inténtelo de nuevo más tarde.';
+            } else {
+                //status.innerText = `Error inesperado: ${response.status}`;
+            }
+
+        } catch (error) {
+            console.error('Registration failed:', error);
+            //status.innerText = 'Error de conexión. No se pudo completar el registro.';
+        } finally {
+            //registerBtn.disabled = false;
+        }
     }
 
     function MoveUFO() {
@@ -58,6 +128,7 @@
     }
 
     function launch() {
+      if (gamePaused) return;
       var uLimit = window.innerHeight,
         vpos_m,
         vstep = 5;
@@ -65,9 +136,9 @@
         //stop the missile
         //update punctuation in the panel
         //Show the image for the hit
-        theufo.src = './imgs/explosion.gif';
+        theufo.src = '../imgs/explosion.gif';
         setTimeout(function () {
-          theufo.src = './imgs/ufo.png';
+          theufo.src = '../imgs/ufo.png';
           theufo.style.left = '-60px';
           let new_height = Math.floor(Math.random() * 200) + 400;
           if (new_height > window.innerHeight - 60) {
@@ -94,16 +165,8 @@
         themissile.style.bottom = '10px';
         alreadyLaunched = false;
         score -= 10;
+        score = (score > 0) ? score : 0;
         document.getElementById('points').innerHTML = score;
-        // if the score is less than 0 or the time is finished? check if it goes here or not
-        if (Number(document.getElementById('points').innerHTML) - 10 < 0 ) {
-          alert('Game Over! Your score: ' + score);
-          //reset game
-          score = 0;
-          document.getElementById('points').innerHTML = score;
-          lives = settings.lives || 3;
-          theufo.style.left = '-60px';
-        }
         return;
       }
 
@@ -153,16 +216,25 @@
 
       localStorage.getItem('ufo_settings');
       settings = JSON.parse(localStorage.getItem('ufo_settings')) || {};
-      ;
       settings.ufoCount;
 
       direction = 1; // 1:right, -1:left
       themissile = document.getElementById('missile');
       theufo = document.getElementById('ufo');
       thetimer = this.document.getElementById("timer");
+      backBtn = document.getElementById('backBtn');
+      playBtn = document.getElementById('play-button');
+      pauseBtn = document.getElementById('pause-button');
+      pausedText = document.getElementById('paused-text');
+      
       thetimer.innerHTML = Number(settings.gameTime) + "s";
       // prepare keyboardController to be executed when a key is hited on the document
       document.addEventListener('keydown', keyboardController, false);
-      setInterval(UpdateTimer, 1000)
+      timerIntervalId = setInterval(UpdateTimer, 1000)
+      backBtn.addEventListener('click', () => {
+        window.location.href = menuUrl;
+    });
+      playBtn.addEventListener('click', resumeGame);
+      pauseBtn.addEventListener('click', pauseGame);
       UFOlaunch();
     }
