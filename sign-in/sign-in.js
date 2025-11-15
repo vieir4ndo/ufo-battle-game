@@ -4,6 +4,7 @@ window.onload = function(){
 
     const loginBtn = document.getElementById('loginBtn');
     const backBtn = document.getElementById('backBtn');
+    const backLogoutBtn = document.getElementById('backLogoutBtn');
     const status = document.getElementById('status');
     const logoutBtn = document.getElementById('logoutBtn');
     const form = document.getElementById('sign-in-form');
@@ -68,6 +69,9 @@ window.onload = function(){
 
     loginBtn.addEventListener('click', loginUser);
     backBtn.addEventListener('click', () => {
+        window.location.href = menuUrl;
+    });
+    backLogoutBtn.addEventListener('click', () => {
         window.location.href = menuUrl;
     });
 
