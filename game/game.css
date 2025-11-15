@@ -15,7 +15,8 @@
       position: absolute;
       bottom: 10px;
       right: 30px;
-      width: 150px;
+      width: fit-content;
+      min-width: 150px;
       height: 50px;
       color: white;
       text-align: center;
@@ -23,13 +24,28 @@
       padding-top: 20px;
     }
 
-    body {
-      background-image: url('../imgs/fondo.jpg');
+body {
+  background-image: url('../imgs/fondo.jpg');
       background-size: cover;
-      background-repeat: repeat;
-      margin: 0px;
-      overflow: hidden;
-    }
+      background-repeat: no-repeat;
+  
+  margin: 0;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media screen and (max-width: 1189px) {
+  body {
+    background-image: url('../imgs/fondo.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;   /* mantém proporções e corta o excesso */
+    background-position: center; /* mantém o foco no centro */
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
 
     #play-button {
       position: absolute;
@@ -67,7 +83,7 @@
 
     #timer {
       position: absolute;
-      width: 50px;
+      width: fit-content;
       padding: 10px;
       border-radius: 10px;
       left: 35px;

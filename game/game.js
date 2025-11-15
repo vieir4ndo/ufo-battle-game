@@ -52,11 +52,17 @@
 
         let token = sessionStorage.getItem('authToken');
 
+        if (!token) {
+          
+        }
+
         try {
             const response = await fetch(apiUrl, {
                 method: 'POST',
                 body: formData,
-                headers: "Authorization " + token
+                headers: {
+ 'Authorization': token
+                }
             });
 
             if (response.status === 201) {
