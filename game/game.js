@@ -1,6 +1,6 @@
  var pid, score = 0,
       themissile, ufos = [], ufo_hstep = 5, thetimer, pausedText, playBtn, pauseBtn, backBtn,
-      alreadyLaunched = false, settings, gamePaused = false, ufoIntervalId, timerIntervalId;
+      alreadyLaunched = false, settings, gamePaused = false, ufoIntervalId, timerIntervalId, keysPressed = {};
        const menuUrl = AppConfig.MENU_URL;
        const gameOverUrl = '../game-over/index.html';
 
@@ -97,7 +97,7 @@
       if (gamePaused) return;
       var uLimit = window.innerHeight,
         vpos_m,
-        vstep = 10;
+        vstep = 15;
       let hitUfo = checkforaHit();
       if (hitUfo) {
         hitUfo.element.src = '../imgs/explosion.gif';
@@ -143,8 +143,9 @@
     }
 
     function moveMissileRight() {
+      if (alreadyLaunched) return;
       var rLimit = window.innerWidth,
-        hpos_m, misWidth, hstep = 5;
+        hpos_m, misWidth, hstep = 10;
       hpos_m = parseInt(themissile.style.left);
       misWidth = parseInt(themissile.style.width);
       let newLeft = hpos_m + hstep;
@@ -154,7 +155,8 @@
     }
 
     function moveMissileLeft() {
-      var hstep = 5, hpos_m, misWidth;
+      if (alreadyLaunched) return;
+      var hstep = 10, hpos_m, misWidth;
       hpos_m = parseInt(themissile.style.left);
       misWidth = parseInt(themissile.style.width);
       let newLeft = hpos_m - hstep;
@@ -164,16 +166,19 @@
     }
 
     function keyboardController(theEvent) {
-      console.log('Key pressed: ' + theEvent.key);
-      let interval = 15;
-      let code = theEvent.key;
-      switch (code) {
-        case 'ArrowRight': moveMissileRight();
-          break;
-        case 'ArrowLeft': moveMissileLeft();
-          break;
-        case ' ': pullTrigger();
-          break;
+      keysPressed[theEvent.key] = theEvent.type === 'keydown';
+      if (theEvent.key === ' ' && theEvent.type === 'keydown') {
+        pullTrigger();
+      }
+    }
+
+    function handlePlayerActions() {
+      if (gamePaused) return;
+      if (keysPressed['ArrowRight']) {
+        moveMissileRight();
+      }
+      if (keysPressed['ArrowLeft']) {
+        moveMissileLeft();
       }
     }
 
@@ -208,12 +213,15 @@
       
       thetimer.innerHTML = (settings.gameTime != undefined) ? Number(settings.gameTime) + "s" : "" + AppConfig.DEFAULT_GAME_TIME + "s";
       // prepare keyboardController to be executed when a key is hited on the document
-      document.addEventListener('keydown', keyboardController, false);
+      document.addEventListener('keydown', keyboardController);
+      document.addEventListener('keyup', keyboardController);
       timerIntervalId = setInterval(UpdateTimer, 1000)
       backBtn.addEventListener('click', () => {
         window.location.href = menuUrl;
     });
       playBtn.addEventListener('click', resumeGame);
       pauseBtn.addEventListener('click', pauseGame);
+      
+      setInterval(handlePlayerActions, 15);
       UFOlaunch();
     }
