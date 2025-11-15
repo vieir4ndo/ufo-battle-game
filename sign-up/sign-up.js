@@ -1,4 +1,4 @@
-window.onload = function(){
+window.onload = function () {
     const apiUrl = `${AppConfig.API_BASE_URL}/users`;
     const menuUrl = AppConfig.MENU_URL;
 

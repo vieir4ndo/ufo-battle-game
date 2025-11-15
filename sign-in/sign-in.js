@@ -1,4 +1,4 @@
-window.onload = function(){
+window.onload = function () {
     const apiUrl = `${AppConfig.API_BASE_URL}/users/login`;
     const menuUrl = AppConfig.MENU_URL;
 
@@ -26,7 +26,7 @@ window.onload = function(){
         loginBtn.disabled = true;
 
         try {
-           const response = await fetch(`${apiUrl}?username=${username}&password=${password}`, {
+            const response = await fetch(`${apiUrl}?username=${username}&password=${password}`, {
                 method: 'GET',
             });
 
@@ -57,7 +57,7 @@ window.onload = function(){
             loginBtn.disabled = false;
         }
     }
-    
+
     function checkAuthStatus() {
         const token = sessionStorage.getItem('authToken');
         if (token) {

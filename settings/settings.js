@@ -1,4 +1,4 @@
-window.onload = function(){
+window.onload = function () {
     const menuUrl = AppConfig.MENU_URL;
 
     const saveBtn = document.getElementById('saveBtn');
