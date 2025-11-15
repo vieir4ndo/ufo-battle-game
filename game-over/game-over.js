@@ -17,7 +17,7 @@ window.onload = function() {
         const token = sessionStorage.getItem('authToken');
 
         if (!token) {
-            status.innerText = `Su punctuation fue de ${gameResult.score} puntos. Inicie sesión para guardar sus punctos!`;
+            status.innerHTML = `Su punctuation fue de ${gameResult.score} puntos.<br />Inicie sesión para guardar sus punctos!`;
             return;
         }
 

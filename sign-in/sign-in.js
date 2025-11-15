@@ -5,6 +5,9 @@ window.onload = function(){
     const loginBtn = document.getElementById('loginBtn');
     const backBtn = document.getElementById('backBtn');
     const status = document.getElementById('status');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const form = document.getElementById('sign-in-form');
+    const logoutForm = document.getElementById('logout-form');
 
     const usernameEl = document.getElementById('username');
     const passwordEl = document.getElementById('password');
@@ -25,7 +28,7 @@ window.onload = function(){
            const response = await fetch(`${apiUrl}?username=${username}&password=${password}`, {
                 method: 'GET',
             });
-            
+
             if (response.status === 200) {
                 const token = response.headers.get('Authorization');
                 if (token) {
@@ -53,9 +56,25 @@ window.onload = function(){
             loginBtn.disabled = false;
         }
     }
+    
+    function checkAuthStatus() {
+        const token = sessionStorage.getItem('authToken');
+        if (token) {
+            form.style.display = 'none';
+        } else {
+            logoutForm.style.display = 'none';
+        }
+    }
 
     loginBtn.addEventListener('click', loginUser);
     backBtn.addEventListener('click', () => {
         window.location.href = menuUrl;
     });
+
+    logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('authToken');
+        window.location.reload();
+    });
+
+    checkAuthStatus();
 };
