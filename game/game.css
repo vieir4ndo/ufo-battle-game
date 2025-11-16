@@ -28,8 +28,9 @@
    background-image: url('../imgs/fondo.jpg');
    background-size: cover;
    background-repeat: no-repeat;
-
+   background-position: center;
    margin: 0;
+   height: 100vh;
    overflow: hidden;
    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
  }
