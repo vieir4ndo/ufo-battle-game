@@ -9,23 +9,32 @@ window.onload = function () {
     const titleEl = document.getElementById('title');
 
     function calculateFinalScore(gameResult) {
-        let points;
+        let divisor = 1;
+
         switch (gameResult.gameTime) {
             case 60:
-                points = (gameResult.score / 1) - gameResult.ufoCount * 5;
+                divisor = 1;
                 break;
             case 120:
-                points = (gameResult.score / 2) - gameResult.ufoCount * 5;
+                divisor = 2;
                 break;
             case 180:
-                points = (gameResult.score / 3) - gameResult.ufoCount * 5;
+                divisor = 3;
                 break;
             default:
-                points = gameResult.score;
+                divisor = 1;
         }
+
+        let points = gameResult.score / divisor;
+
+        const extraUfos = Math.max(0, gameResult.ufoCount - 1);
+        const penalty = extraUfos * 50;
+
+        points -= penalty;
+
         return Math.round(Math.max(0, points));
     }
-    
+
     async function storeResults() {
         const gameResult = JSON.parse(localStorage.getItem('lastGameResult'));
         if (!gameResult) {
